@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 DIST = HERE / 'dist'
 SOURCE = HERE.parent / 'cotera-bingo' / 'agent-library' / 'cotera-agent-library.json'
-LOGO = HERE.parent / 'cotera-bingo' / 'public' / 'brand' / 'cotera-logo.svg'
+ASSETS = HERE / 'assets'  # Omni logo, icons and brand fonts
 ROLES = [  # the six GTM roles shown in the library, in display order
     ('sales', 'Sales & prospecting', 'Sales teams, account executives and SDRs'),
     ('marketing', 'Marketing & growth', 'Demand generation, growth, ABM and field marketing'),
@@ -65,15 +65,15 @@ for code, space in custom.items():
 
 data = json.dumps({'agents': agents, 'roles': roles, 'links': links}, ensure_ascii=False, separators=(',', ':'))
 data = data.replace('</', '<\\/')  # keep the inline script safe
-logo = LOGO.read_text().strip()
+logo = '<img src="omni-logo.png" alt="Omni" width="63" height="26">'  # Deep Pink wordmark on Warm White
 html = (HERE / 'template.html').read_text().replace('__LOGO__', logo).replace('__DATA__', data)
 DIST.mkdir(exist_ok=True)
 (DIST / 'index.html').write_text(html, encoding='utf-8')
 shutil.rmtree(DIST / 'fonts', ignore_errors=True)
 shutil.copytree(HERE / 'assets' / 'fonts', DIST / 'fonts')  # brand fonts and their licences
-mark = re.search(r'<defs>.*?</defs>\s*<rect[^>]*/>\s*<g id="icon".*?</g>', logo, re.S).group(0)  # the logo's square mark
-(DIST / 'favicon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 37.14 200 200">{mark}</svg>', encoding='utf-8')
-shutil.copy(HERE / 'assets' / 'apple-touch-icon.png', DIST / 'apple-touch-icon.png')
+(DIST / 'favicon.svg').unlink(missing_ok=True)  # the old theme's icon
+for name in ('omni-logo.png', 'favicon.png', 'apple-touch-icon.png'):  # Omni wordmark, Omni Pink monogram, Deep Pink monogram on Omni Pink
+    shutil.copy(ASSETS / name, DIST / name)
 shutil.rmtree(DIST / 'for', ignore_errors=True)  # pages removed from custom.json stop being served
 (DIST / 'for').mkdir()
 for code, space in custom.items():
