@@ -1,0 +1,714 @@
+{
+ "A01": {
+  "name": "Contact Data Freshness",
+  "library_type": "Agent",
+  "omni_build": "1 agent + weekly routine + table",
+  "omni_agent_names": [
+   "Contact Data Freshness"
+  ],
+  "tables": [
+   "contact_checks"
+  ],
+  "status": "Ready",
+  "needs": "CRM contacts and bounces modeled or Salesforce; web search; email checker custom connector optional"
+ },
+ "A02": {
+  "name": "Account Research Brief",
+  "library_type": "Agent",
+  "omni_build": "1 agent, on demand (optional condition routine + table)",
+  "omni_agent_names": [
+   "Account Research Brief"
+  ],
+  "tables": [
+   "research_briefs (optional)"
+  ],
+  "status": "Ready",
+  "needs": "Web search; Salesforce or CRM modeled; meetings modeled for the refresh routine"
+ },
+ "A03": {
+  "name": "ICP Fit & Shared Target List",
+  "library_type": "Agent",
+  "omni_build": "2 agents + weekly routine + 2 tables",
+  "omni_agent_names": [
+   "ICP Fit & Shared Target List: ICP Criteria Drafter",
+   "ICP Fit & Shared Target List: Target List Builder"
+  ],
+  "tables": [
+   "icp_criteria",
+   "target_list"
+  ],
+  "status": "Ready",
+  "needs": "Won/lost deals and CRM accounts modeled; web search"
+ },
+ "A04": {
+  "name": "Buying Group Mapper",
+  "library_type": "Agent",
+  "omni_build": "1 agent, on demand (optional weekly routine)",
+  "omni_agent_names": [
+   "Buying Group Mapper"
+  ],
+  "tables": [
+   "buying_maps (optional)"
+  ],
+  "status": "Ready",
+  "needs": "Web search; Salesforce or CRM modeled; call recorder custom connector optional"
+ },
+ "A05": {
+  "name": "Buyer Readiness Signals",
+  "library_type": "Agent",
+  "omni_build": "2 agents + daily and weekday routines + table",
+  "omni_agent_names": [
+   "Buyer Readiness Signals: Signal Notes",
+   "Buyer Readiness Signals: Rep Shortlist"
+  ],
+  "tables": [
+   "account_signals"
+  ],
+  "status": "Ready",
+  "needs": "Intent, website visit and CRM activity data modeled; web search"
+ },
+ "A06": {
+  "name": "Inbound Lead Response",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + hourly condition routine + scheduled routine + table",
+  "omni_agent_names": [
+   "Inbound Lead Response: Inbound Drafter",
+   "Inbound Lead Response: Waiting Lead Flag"
+  ],
+  "tables": [
+   "inbound_drafts"
+  ],
+  "status": "Ready",
+  "needs": "Form submissions, CRM records and email/call activity modeled; web search"
+ },
+ "A07": {
+  "name": "Lead Intake & Routing Checker",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + hourly condition routine + routing_flags table",
+  "omni_agent_names": [
+   "Lead Intake & Routing Checker: Routing Checker",
+   "Lead Intake & Routing Checker: Routing Rule Tester"
+  ],
+  "tables": [
+   "routing_flags"
+  ],
+  "status": "Ready",
+  "needs": "Modeled leads, accounts and owners; web search; Salesforce connector optional"
+ },
+ "A08": {
+  "name": "Explainable Lead Score",
+  "library_type": "Agent + dataset",
+  "omni_build": "2 agents + hourly condition routine + monthly routine + lead_scores table",
+  "omni_agent_names": [
+   "Explainable Lead Score: Lead Scorer",
+   "Explainable Lead Score: Score Outcome Review"
+  ],
+  "tables": [
+   "lead_scores"
+  ],
+  "status": "Ready",
+  "needs": "Modeled leads, engagement and opportunities; web search"
+ },
+ "A09": {
+  "name": "Campaign Audience Guard",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + daily routines + table",
+  "omni_agent_names": [
+   "Campaign Audience Guard: List Check",
+   "Campaign Audience Guard: Decline Scan"
+  ],
+  "tables": [
+   "audience_flags"
+  ],
+  "status": "Ready",
+  "needs": "Sequence members, opt-outs and reply text modeled (or sequencer custom connector for replies)"
+ },
+ "A10": {
+  "name": "Personalized Outreach Writer",
+  "library_type": "Agent",
+  "omni_build": "1 agent, on demand (optional weekday routine)",
+  "omni_agent_names": [
+   "Personalized Outreach Writer"
+  ],
+  "tables": [],
+  "status": "Ready",
+  "needs": "Web search; Notion; best past emails and CRM activity modeled or Salesforce"
+ },
+ "A11": {
+  "name": "Cold Call Prep",
+  "library_type": "Agent",
+  "omni_build": "1 agent + weekday personalized routine (optional table)",
+  "omni_agent_names": [
+   "Cold Call Prep"
+  ],
+  "tables": [
+   "call_sheets (optional)"
+  ],
+  "status": "Ready",
+  "needs": "Web search; Salesforce or prospects topic modeled"
+ },
+ "A12": {
+  "name": "Same-Day Event Follow-up",
+  "library_type": "Workflow",
+  "omni_build": "1 agent + event-day routine + table",
+  "omni_agent_names": [
+   "Same-Day Event Follow-up"
+  ],
+  "tables": [
+   "event_leads (uploaded)",
+   "event_followups"
+  ],
+  "status": "Ready",
+  "needs": "Attendee export uploaded each event day; Salesforce or CRM modeled; web search"
+ },
+ "A13": {
+  "name": "Meeting & Demo Follow-through",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + weekday routines + table",
+  "omni_agent_names": [
+   "Meeting & Demo Follow-through: Demo Reminders",
+   "Meeting & Demo Follow-through: Demo Next-Step Check"
+  ],
+  "tables": [
+   "demo_tracker"
+  ],
+  "status": "Needs connector",
+  "needs": "Calendar/booking tool custom connector; call recorder custom connector or modeled call notes"
+ },
+ "A14": {
+  "name": "Lead Revival",
+  "library_type": "Agent",
+  "omni_build": "1 agent + monthly routine + table",
+  "omni_agent_names": [
+   "Lead Revival"
+  ],
+  "tables": [
+   "revival_list"
+  ],
+  "status": "Ready",
+  "needs": "CRM history modeled or Salesforce; web search; email custom connector optional"
+ },
+ "A15": {
+  "name": "Hot Reply & Intro Router",
+  "library_type": "Workflow",
+  "omni_build": "1 agent + hourly condition routine + table",
+  "omni_agent_names": [
+   "Hot Reply & Intro Router"
+  ],
+  "tables": [
+   "hot_replies"
+  ],
+  "status": "Ready",
+  "needs": "Replies modeled (or inbox/sequencer custom connector); Salesforce or CRM modeled; team chat custom connector optional"
+ },
+ "A16": {
+  "name": "Deliverability Watch",
+  "library_type": "Workflow",
+  "omni_build": "1 agent + daily routine + table",
+  "omni_agent_names": [
+   "Deliverability Watch"
+  ],
+  "tables": [
+   "sender_health"
+  ],
+  "status": "Needs connector",
+  "needs": "DNS and blocklist checker custom connector; sending activity modeled; sequencer custom connector optional"
+ },
+ "A17": {
+  "name": "Outreach Effectiveness Dataset",
+  "library_type": "Dataset",
+  "omni_build": "2 agents + weekly and monthly routines + table",
+  "omni_agent_names": [
+   "Outreach Effectiveness Dataset: Outcomes Builder",
+   "Outreach Effectiveness Dataset: Monthly Message Ranking"
+  ],
+  "tables": [
+   "outreach_outcomes"
+  ],
+  "status": "Ready",
+  "needs": "Email, call, meeting and CRM activity modeled"
+ },
+ "A18": {
+  "name": "Call Notes to CRM",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + hourly condition and weekday routines + table",
+  "omni_agent_names": [
+   "Call Notes to CRM: Call Note Drafter",
+   "Call Notes to CRM: Missing Notes List"
+  ],
+  "tables": [
+   "call_notes"
+  ],
+  "status": "Ready",
+  "needs": "Transcripts and calendar meetings modeled (or call recorder and calendar custom connectors); Salesforce or CRM modeled"
+ },
+ "A19": {
+  "name": "Account History Brief",
+  "library_type": "Agent",
+  "omni_build": "1 agent + weekly personalized routine + daily owner-change condition routine + table",
+  "omni_agent_names": [
+   "Account History Brief"
+  ],
+  "tables": [
+   "account_briefs"
+  ],
+  "status": "Needs connector",
+  "needs": "Gong and Slack custom connectors; Salesforce; Zendesk or Pylon; email custom connector optional"
+ },
+ "A20": {
+  "name": "Competitor Watch",
+  "library_type": "Agent",
+  "omni_build": "1 agent + weekday and weekly routines + competitor_snapshots, comparison_sheet and competitor_log tables",
+  "omni_agent_names": [
+   "Competitor Watch"
+  ],
+  "tables": [
+   "competitor_snapshots",
+   "comparison_sheet",
+   "competitor_log"
+  ],
+  "status": "Ready",
+  "needs": "Web search; modeled opportunities with competitor field"
+ },
+ "A21": {
+  "name": "Win-Loss Pattern Finder",
+  "library_type": "Agent",
+  "omni_build": "1 agent + monthly routine + table",
+  "omni_agent_names": [
+   "Win-Loss Pattern Finder"
+  ],
+  "tables": [
+   "winloss_patterns"
+  ],
+  "status": "Ready",
+  "needs": "Closed deals, loss reasons and notes modeled; web search; call recorder custom connector optional"
+ },
+ "A22": {
+  "name": "Messaging Freshness Check",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + weekly, hourly condition and monthly routines + retired_features and outdated_lines tables",
+  "omni_agent_names": [
+   "Messaging Freshness Check: Retired Feature List",
+   "Messaging Freshness Check: Asset Scan"
+  ],
+  "tables": [
+   "retired_features",
+   "outdated_lines"
+  ],
+  "status": "Needs connector",
+  "needs": "Call recorder custom connector; Notion connector or custom connector for assets; Linear optional"
+ },
+ "A23": {
+  "name": "Customer Risk Watch",
+  "library_type": "Agent",
+  "omni_build": "1 agent + weekly routine (optional daily condition variant) + table",
+  "omni_agent_names": [
+   "Customer Risk Watch"
+  ],
+  "tables": [
+   "risk_flags"
+  ],
+  "status": "Ready",
+  "needs": "Usage, renewal and health data modeled; Zendesk or Pylon; Salesforce; survey data modeled optional"
+ },
+ "A24": {
+  "name": "Adoption & Check-in Planner",
+  "library_type": "Agent",
+  "omni_build": "1 agent + weekly personalized routine + table",
+  "omni_agent_names": [
+   "Adoption & Check-in Planner"
+  ],
+  "tables": [
+   "checkin_list"
+  ],
+  "status": "Ready",
+  "needs": "Usage, seat and setup data modeled; Salesforce"
+ },
+ "A25": {
+  "name": "Champion & Leadership Change Response",
+  "library_type": "Agent",
+  "omni_build": "1 agent + weekly personalized routine + table",
+  "omni_agent_names": [
+   "Champion & Leadership Change Response"
+  ],
+  "tables": [
+   "contact_changes"
+  ],
+  "status": "Ready",
+  "needs": "Web search; Salesforce; Notion; usage modeled; email custom connector optional"
+ },
+ "A26": {
+  "name": "Expansion Readiness",
+  "library_type": "Agent",
+  "omni_build": "1 agent + weekly routine + table",
+  "omni_agent_names": [
+   "Expansion Readiness"
+  ],
+  "tables": [
+   "expansion_list"
+  ],
+  "status": "Ready",
+  "needs": "Web search; usage and plan limits modeled; Salesforce; Zendesk or Pylon"
+ },
+ "A27": {
+  "name": "Renewal & Review Prep",
+  "library_type": "Agent",
+  "omni_build": "1 agent + daily condition routine + table",
+  "omni_agent_names": [
+   "Renewal & Review Prep"
+  ],
+  "tables": [
+   "renewal_briefs"
+  ],
+  "status": "Needs connector",
+  "needs": "Gong custom connector; contracts and usage modeled; Salesforce; Zendesk or Pylon; Notion"
+ },
+ "A28": {
+  "name": "Renewal Paperwork Tracker",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + daily personalized and weekly routines + shared table",
+  "omni_agent_names": [
+   "Renewal Paperwork Tracker: Step Checker",
+   "Renewal Paperwork Tracker: Delay Summary"
+  ],
+  "tables": [
+   "renewal_steps"
+  ],
+  "status": "Needs connector",
+  "needs": "E-signature custom connector; Salesforce"
+ },
+ "A29": {
+  "name": "Value Story & Referral Finder",
+  "library_type": "Agent",
+  "omni_build": "1 agent + monthly personalized routine + table",
+  "omni_agent_names": [
+   "Value Story & Referral Finder"
+  ],
+  "tables": [
+   "value_stories"
+  ],
+  "status": "Needs connector",
+  "needs": "Gong custom connector; usage and survey data modeled; Salesforce; web search; email custom connector optional"
+ },
+ "A30": {
+  "name": "Handoff & Success Plan",
+  "library_type": "Agent",
+  "omni_build": "2 agents + hourly condition and monthly personalized routines + shared table",
+  "omni_agent_names": [
+   "Handoff & Success Plan: Handoff Brief",
+   "Handoff & Success Plan: Plan Check"
+  ],
+  "tables": [
+   "success_plans"
+  ],
+  "status": "Needs connector",
+  "needs": "Gong, email and document store custom connectors; Salesforce; opportunities, onboarding and usage modeled"
+ },
+ "A31": {
+  "name": "Account-Aware Support Signals",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + hourly and daily personalized routines + shared table",
+  "omni_agent_names": [
+   "Account-Aware Support Signals: Impact Rater",
+   "Account-Aware Support Signals: Account Digest"
+  ],
+  "tables": [
+   "support_signals"
+  ],
+  "status": "Ready",
+  "needs": "Zendesk or Pylon; Salesforce; usage modeled"
+ },
+ "A32": {
+  "name": "Feedback & Recurring Issue Finder",
+  "library_type": "Agent",
+  "omni_build": "1 agent + weekly routine + table",
+  "omni_agent_names": [
+   "Feedback & Recurring Issue Finder"
+  ],
+  "tables": [
+   "feedback_themes"
+  ],
+  "status": "Needs connector",
+  "needs": "Gong and chat custom connectors; Zendesk or Pylon; Salesforce; Linear; survey data modeled"
+ },
+ "A33": {
+  "name": "CRM Data Quality Queue",
+  "library_type": "Workflow + dataset",
+  "omni_build": "2 agents + daily and weekly routines + dq_queue table",
+  "omni_agent_names": [
+   "CRM Data Quality Queue: DQ Finder",
+   "CRM Data Quality Queue: DQ Source Summary"
+  ],
+  "tables": [
+   "dq_queue"
+  ],
+  "status": "Ready",
+  "needs": "Modeled CRM accounts and contacts; web search"
+ },
+ "A34": {
+  "name": "Lead Source & Data Vendor ROI",
+  "library_type": "Dataset",
+  "omni_build": "1 agent + monthly routine + source_roi table",
+  "omni_agent_names": [
+   "Lead Source & Data Vendor ROI"
+  ],
+  "tables": [
+   "source_roi"
+  ],
+  "status": "Ready",
+  "needs": "Modeled leads, contacts, meetings and opportunities; finance spend and vendor exports loaded as tables"
+ },
+ "A35": {
+  "name": "Record Reconciler",
+  "library_type": "Workflow + dataset",
+  "omni_build": "2 agents + daily and weekly routines + recon_cases and trusted_sources tables",
+  "omni_agent_names": [
+   "Record Reconciler: Reconciler",
+   "Record Reconciler: Trusted Source Keeper"
+  ],
+  "tables": [
+   "recon_cases",
+   "trusted_sources"
+  ],
+  "status": "Ready",
+  "needs": "Each system's records and field history modeled; Salesforce connector optional"
+ },
+ "A36": {
+  "name": "Cross-Tool Sync",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + hourly condition routine + weekly routine + sync_proposals table",
+  "omni_agent_names": [
+   "Cross-Tool Sync: Sync Drafter",
+   "Cross-Tool Sync: Sync Field Review"
+  ],
+  "tables": [
+   "sync_proposals"
+  ],
+  "status": "Ready",
+  "needs": "Source and destination modeled; write-capable connector later"
+ },
+ "A37": {
+  "name": "Integration Health Monitor",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + hourly condition routine + daily and weekly routines + health_log and field_snapshots tables",
+  "omni_agent_names": [
+   "Integration Health Monitor: Run Health Check",
+   "Integration Health Monitor: Field Change Watch"
+  ],
+  "tables": [
+   "health_log",
+   "field_snapshots"
+  ],
+  "status": "Needs connector",
+  "needs": "Automation tool custom connector (or modeled run logs and field definitions); web search"
+ },
+ "A38": {
+  "name": "Automation Registry & Owner Check",
+  "library_type": "Workflow + dataset",
+  "omni_build": "2 agents + 2 weekly routines (one personalized) + automation_registry table",
+  "omni_agent_names": [
+   "Automation Registry & Owner Check: Registry Scan",
+   "Automation Registry & Owner Check: Owner Review"
+  ],
+  "tables": [
+   "automation_registry"
+  ],
+  "status": "Needs connector",
+  "needs": "Custom connector to each tool that holds automations; staff directory modeled"
+ },
+ "A39": {
+  "name": "Tool & Workflow Overlap Audit",
+  "library_type": "Dataset",
+  "omni_build": "1 agent + quarterly routine + weekly renewal condition routine + tool_inventory table",
+  "omni_agent_names": [
+   "Tool & Workflow Overlap Audit"
+  ],
+  "tables": [
+   "tool_inventory"
+  ],
+  "status": "Ready",
+  "needs": "Finance spend and sign-in data modeled; automation_registry table from A38; single sign-on custom connector optional"
+ },
+ "A40": {
+  "name": "AI Spend Monitor",
+  "library_type": "Workflow + dataset",
+  "omni_build": "2 agents + daily condition routine (Slack) + weekly routine + ai_spend_alerts table",
+  "omni_agent_names": [
+   "AI Spend Monitor: Daily Spend Check",
+   "AI Spend Monitor: Weekly Spend Summary"
+  ],
+  "tables": [
+   "ai_spend_alerts"
+  ],
+  "status": "Ready",
+  "needs": "AI provider billing, run logs and team budgets modeled"
+ },
+ "A41": {
+  "name": "Permission Parity Check",
+  "library_type": "Workflow",
+  "omni_build": "1 agent + weekly routine + hourly HR condition routine + access_flags table",
+  "omni_agent_names": [
+   "Permission Parity Check"
+  ],
+  "tables": [
+   "access_flags"
+  ],
+  "status": "Needs connector",
+  "needs": "AI tool custom connector; admin-console custom connectors unless access exports are modeled; HR directory modeled"
+ },
+ "A42": {
+  "name": "AI Tool Intake Review",
+  "library_type": "Workflow",
+  "omni_build": "2 agents (on-demand intake + monthly check) + monthly routine + 2 tables",
+  "omni_agent_names": [
+   "AI Tool Intake Review: Intake Pre-fill",
+   "AI Tool Intake Review: Unapproved AI Check"
+  ],
+  "tables": [
+   "ai_tool_intake",
+   "unapproved_ai"
+  ],
+  "status": "Ready",
+  "needs": "Web search; Notion connector or past reviews modeled; expense and sign-in data modeled for the monthly check"
+ },
+ "A43": {
+  "name": "Model Portability Kit",
+  "library_type": "Workflow + dataset",
+  "omni_build": "2 test-run agent copies (one per model) + 1 compare agent, all on demand + 3 tables",
+  "omni_agent_names": [
+   "Model Portability Kit: Test Run Current",
+   "Model Portability Kit: Test Run Candidate",
+   "Model Portability Kit: Compare"
+  ],
+  "tables": [
+   "portability_cases",
+   "portability_runs",
+   "portability_report"
+  ],
+  "status": "Ready",
+  "needs": "Uploaded tables only; candidate LLM offered in Omni"
+ },
+ "A44": {
+  "name": "AI Change Ledger & Safety Controls",
+  "library_type": "Workflow + dataset",
+  "omni_build": "2 agents + hourly condition routine (Slack) + weekly routine + 2 tables + paste-in ledger block",
+  "omni_agent_names": [
+   "AI Change Ledger & Safety Controls: Ledger Guard",
+   "AI Change Ledger & Safety Controls: Weekly Ledger Summary"
+  ],
+  "tables": [
+   "change_ledger",
+   "agent_controls"
+  ],
+  "status": "Ready",
+  "needs": "Uploaded tables only"
+ },
+ "A45": {
+  "name": "Agent Evaluation & Pilot Scorecard",
+  "library_type": "Workflow + dataset",
+  "omni_build": "2 agents (on-demand scorer + weekly scorecard) + weekly routine + 3 eval tables",
+  "omni_agent_names": [
+   "Agent Evaluation & Pilot Scorecard: Eval Scorer",
+   "Agent Evaluation & Pilot Scorecard: Pilot Scorecard"
+  ],
+  "tables": [
+   "eval_cases",
+   "eval_runs",
+   "eval_results"
+  ],
+  "status": "Ready",
+  "needs": "Uploaded tables; a test copy of the agent under test"
+ },
+ "A46": {
+  "name": "Show-Your-Work Answers",
+  "library_type": "Agent standard",
+  "omni_build": "1 Omni skill (/show-your-work) copiers may reference from any template's Rules",
+  "omni_agent_names": [],
+  "tables": [],
+  "status": "Ready",
+  "needs": "None; confirm agents can reference a skill"
+ },
+ "A47": {
+  "name": "Shared Team Agents",
+  "library_type": "Workflow",
+  "omni_build": "1 agent (on demand) + optional monthly routine + team_agents table",
+  "omni_agent_names": [
+   "Shared Team Agents"
+  ],
+  "tables": [
+   "team_agents"
+  ],
+  "status": "Ready",
+  "needs": "Modeled data only; new connections go to GTM Engineering"
+ },
+ "A48": {
+  "name": "Client & Market Change Monitor",
+  "library_type": "Agent",
+  "omni_build": "1 agent + 2 personalized routines + change_notes table",
+  "omni_agent_names": [
+   "Client & Market Change Monitor"
+  ],
+  "tables": [
+   "change_notes"
+  ],
+  "status": "Ready",
+  "needs": "Web search; modeled watchlist and contacts; Salesforce optional; email custom connector optional for long reports"
+ },
+ "A49": {
+  "name": "Shared Watchlist & Follow-up Owner",
+  "library_type": "Workflow",
+  "omni_build": "2 agents + monthly, weekday, weekday personalized and weekly routines + shared_watchlist and followups tables",
+  "omni_agent_names": [
+   "Shared Watchlist & Follow-up Owner: Watchlist Merger",
+   "Shared Watchlist & Follow-up Owner: Follow-up Assigner"
+  ],
+  "tables": [
+   "shared_watchlist",
+   "followups"
+  ],
+  "status": "Ready",
+  "needs": "Uploaded partner watchlists; modeled CRM and alerts; Slack custom connector optional"
+ },
+ "A50": {
+  "name": "Relationship Map",
+  "library_type": "Agent + dataset",
+  "omni_build": "2 agents + weekly routine + relationship_map table",
+  "omni_agent_names": [
+   "Relationship Map: Relationship Builder",
+   "Relationship Map: Who Knows Whom"
+  ],
+  "tables": [
+   "relationship_map"
+  ],
+  "status": "Needs connector",
+  "needs": "Google Workspace or Microsoft 365 custom connector (metadata only), unless modeled"
+ },
+ "A51": {
+  "name": "Sourced Research Library",
+  "library_type": "Dataset + agent",
+  "omni_build": "2 agents + weekly routine + research_library table",
+  "omni_agent_names": [
+   "Sourced Research Library: Research Desk",
+   "Sourced Research Library: Library Curator"
+  ],
+  "tables": [
+   "research_library"
+  ],
+  "status": "Ready",
+  "needs": "Web search; Notion connector optional"
+ },
+ "A52": {
+  "name": "Weekly Market Brief",
+  "library_type": "Agent",
+  "omni_build": "1 agent + weekly routine + plan_list and brief_items tables",
+  "omni_agent_names": [
+   "Weekly Market Brief"
+  ],
+  "tables": [
+   "plan_list",
+   "brief_items"
+  ],
+  "status": "Ready",
+  "needs": "Web search; modeled target accounts and uploaded plan_list"
+ }
+}

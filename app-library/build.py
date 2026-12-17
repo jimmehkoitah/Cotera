@@ -1,9 +1,12 @@
-"""Bake the agent library and Cotera links into one static page, dist/index.html.
+"""Bake the agent library and Omni links into one static page, dist/index.html.
+Each agent's Omni build (data/omni-builds/) is written to dist/builds/<id>.json, loaded when someone opens it.
 Each private page from data/custom.json is written to its own file, dist/for/<code>.json, so the public page never contains it."""
 import json
 import re
 import shutil
 from pathlib import Path
+
+import omni_builds
 
 HERE = Path(__file__).parent
 DIST = HERE / 'dist'
@@ -45,6 +48,12 @@ for rid, label, desc in ROLES:
     roles.append({'id': rid, 'label': label, 'description': desc, 'problems': probs})
 
 ids = {a['id'] for a in agents}
+builds = omni_builds.load(HERE / 'data' / 'omni-builds', ids)
+for a in agents:
+    b = builds.get(a['id'])
+    assert b, f"omni-builds: no Omni build for {a['id']} {a['name']}"
+    assert b['name'] == a['name'], f"omni-builds: {a['id']} is {b['name']!r} there but {a['name']!r} in the library"
+    a['status'] = b['status']
 links = {k: v for k, v in json.loads((HERE / 'data' / 'links.json').read_text()).items() if not k.startswith('_') and v}
 for k in links:
     assert k in ids, f'links.json: unknown agent {k}'
@@ -74,10 +83,14 @@ shutil.copytree(HERE / 'assets' / 'fonts', DIST / 'fonts')  # brand fonts and th
 (DIST / 'favicon.svg').unlink(missing_ok=True)  # the old theme's icon
 for name in ('omni-logo.png', 'favicon.png', 'apple-touch-icon.png'):  # Omni wordmark, Omni Pink monogram, Deep Pink monogram on Omni Pink
     shutil.copy(ASSETS / name, DIST / name)
+shutil.rmtree(DIST / 'builds', ignore_errors=True)
+(DIST / 'builds').mkdir()
+for aid in ids:
+    (DIST / 'builds' / f'{aid}.json').write_text(json.dumps(builds[aid], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 shutil.rmtree(DIST / 'for', ignore_errors=True)  # pages removed from custom.json stop being served
 (DIST / 'for').mkdir()
 for code, space in custom.items():
     (DIST / 'for' / f'{code}.json').write_text(json.dumps(space, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(f'dist/index.html: {len(agents)} agents, {sum(len(r["problems"]) for r in roles)} role listings, '
-      f'{len({p["id"] for a in agents for p in a["problems"]})} unique problems, {len(links)} Cotera links, {len(html)//1024} KB; '
+      f'{len({p["id"] for a in agents for p in a["problems"]})} unique problems, {len(links)} Omni links, {len(ids)} Omni builds, {len(html)//1024} KB; '
       f'dist/for: {len(custom)} private pages')
